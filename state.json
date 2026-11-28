@@ -1,0 +1,1 @@
+{"acquired_at":1795897785,"attempt":1,"catalog_sha256":"65efe8b251c0f747a7f5e2b4385442990b02d95184545e133d0dbc8fa8e3ae6b","completed_posts":[],"job_id":"prod-0145","lease_until":1795901385,"retry_after":0,"run_id":"production-v4-001-terra-remaining-20261128","status":"leased","token":"ab53b42fa8a842eea33ff0f6ddf12fd6","updated_at":1795897785,"worker_id":"terra-prod-04"}
