@@ -1,0 +1,21 @@
+{
+  "run_id": "production-v4-001-terra-remaining-20261128",
+  "job_id": "prod-0200",
+  "worker": "terra-prod-04",
+  "status": "review_requested",
+  "scope": "対象投稿のみ。記憶と保存済み分類に基づく見落としの可能性で、画像の再確認は行っていない。",
+  "findings": [
+    {
+      "post_id": "2096329708266999950",
+      "field": "design_kind",
+      "recorded": "not_applicable",
+      "concern": "挨拶文が画像中で構成されており、文字デザインを見落とした可能性。"
+    },
+    {
+      "post_id": "2096330474507637107",
+      "field": "design_kind",
+      "recorded": "not_applicable",
+      "concern": "画像中のタイトルや名前の文字構成を見落とした可能性。"
+    }
+  ]
+}
