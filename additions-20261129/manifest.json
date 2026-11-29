@@ -1,0 +1,25 @@
+{
+  "baseline": {
+    "fixed_commit": "28af267de6609abf09ebaf7f64add48e2dede233",
+    "fixed_dataset": "fixed-11543",
+    "fixed_labels": 11512,
+    "fixed_records": 11543
+  },
+  "counts": {
+    "labels": 9032
+  },
+  "dataset": "additions-20261129",
+  "files": [
+    {
+      "bytes": 6525446,
+      "path": "additions-20261129/labels.jsonl.gz",
+      "records": 9032,
+      "sha256": "64c9b7213ca379e953cec5c312853184d0d8efc55eb9d04c9d33e5030436ca83"
+    }
+  ],
+  "new_since_previous": 6699,
+  "overlapping_post_ids": 0,
+  "previous_additional_labels": 2333,
+  "records": 9032,
+  "schema_version": "v4-1"
+}

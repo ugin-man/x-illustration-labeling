@@ -18,7 +18,12 @@ def datasets_at(root):
     baseline, latest = metadata['baseline'], metadata['latest_additions']
     if baseline != DATASETS[0] or not re.fullmatch(r'additions-\d{8}', latest):
         raise ValueError('Invalid release dataset IDs')
-    return baseline, latest
+    final = metadata.get('final')
+    if final is None:
+        return baseline, latest
+    if final != latest.replace('additions-', 'final-', 1):
+        raise ValueError('Invalid final dataset ID')
+    return baseline, latest, final
 
 
 def load(root, name):
@@ -31,11 +36,18 @@ def load(root, name):
         if not path.is_relative_to((root / name).resolve()):
             raise ValueError('Dataset member outside its directory')
         if item.get('storage') == 'per-post-json':
-            data = b''.join(p.read_bytes().rstrip(b'\n') + b'\n'
+            data = b''.join(p.read_bytes().rstrip(b'\r\n') + b'\n'
                             for p in sorted(path.glob('post-*.json')))
         else:
             data = path.read_bytes()
-        if len(data) != item['bytes'] or hashlib.sha256(data).hexdigest() != item['sha256']:
+        expected = item['bytes'], item['sha256']
+        actual = len(data), hashlib.sha256(data).hexdigest()
+        if actual != expected and (
+            item.get('storage') == 'per-post-json' or path.suffix in {'.json', '.jsonl'}
+        ):
+            data = data.replace(b'\r\n', b'\n')
+            actual = len(data), hashlib.sha256(data).hexdigest()
+        if actual != expected:
             raise ValueError(f'Checksum mismatch: {path}')
         if path.name.endswith('.gz'):
             data = gzip.decompress(data)
@@ -65,7 +77,9 @@ def main():
     if args.dataset not in (*datasets, 'combined'):
         parser.error('choose ' + ', '.join((*datasets, 'combined')))
     rows = {}
-    names = datasets if args.dataset == 'combined' else (args.dataset,)
+    names = (args.dataset,)
+    if args.dataset == 'combined':
+        names = datasets[-1:] if len(datasets) == 3 else datasets
     for name in names:
         selected = load(root, name)
         if rows.keys() & selected.keys():
